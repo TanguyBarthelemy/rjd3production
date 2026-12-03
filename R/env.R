@@ -60,15 +60,15 @@ init_env <- function(path, open = FALSE) {
         ),
         ":",
         c(
-            "nos donn\U0E9es brutes",
+            "nos données brutes",
             "nos workspaces",
-            "les s\U0E9ries, tableaux et graphiques en sortie",
+            "les séries, tableaux et graphiques en sortie",
             paste(
-                "les sp\U0E9cifications propres au workspace",
-                "(r\U0E9gresseurs de calendrier, outliers, span...)"
+                "les spécifications propres au workspace",
+                "(régresseurs de calendrier, outliers, span...)"
             ),
-            "les bilans qualit\U0E9 et fichiers de d\U0E9cisions",
-            "g\U0E9rer les d\U0E9pendances de notre projet",
+            "les bilans qualité et fichiers de décisions",
+            "générer les dépendances de notre projet",
             "faire l'analyse statique du code (bonnes pratiques de formattage)",
             "expliquer le but et la structure de notre projet"
         ),
@@ -79,7 +79,7 @@ init_env <- function(path, open = FALSE) {
         text = paste0(
             "# ",
             basename(path),
-            "\n\nCha\UEEne de production de d\U0E9saisonnalisation. ",
+            "\n\nChaîne de production de désaisonnalisation. ",
             "\n\n Structure du projet :",
             txt_structure
         ),
@@ -143,7 +143,7 @@ exclusions: list(\"renv\", \"packrat\")
     )
 
     usethis::git_default_branch_configure(name = "main")
-    usethis::use_git(message = "Nouveau projet de d\U0E9saisonnalisation !")
+    usethis::use_git(message = "Nouveau projet de désaisonnalisation !")
 
     return(invisible(path))
 }

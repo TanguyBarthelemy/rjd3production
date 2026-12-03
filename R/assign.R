@@ -128,6 +128,17 @@ assign_outliers <- function(jws, outliers, spec_type = NULL, verbose = TRUE) {
             rjd3workspace::set_name(jsap, idx = id_sai, name = series_name)
         }
     }
+
+    unmatched <- setdiff(outliers$series, rjd3workspace::sap_sai_names(jsap))
+    if (length(unmatched) > 0L) {
+        warning(
+            "The following series from the input table were not found in the ",
+            "workspace: ",
+            toString(unmatched),
+            ". Matching is case-sensitive; check the series names.",
+            call. = FALSE
+        )
+    }
     return(invisible(jws))
 }
 
@@ -212,6 +223,17 @@ assign_td <- function(jws, td, spec_type = NULL, verbose = TRUE) {
             }
             rjd3workspace::set_name(jsap, idx = id_sai, name = series_name)
         }
+    }
+
+    unmatched <- setdiff(td$series, rjd3workspace::sap_sai_names(jsap))
+    if (length(unmatched) > 0L) {
+        warning(
+            "The following series from the input table were not found in the ",
+            "workspace: ",
+            toString(unmatched),
+            ". Matching is case-sensitive; check the series names.",
+            call. = FALSE
+        )
     }
 
     return(invisible(jws))

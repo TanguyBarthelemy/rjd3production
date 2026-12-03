@@ -230,6 +230,7 @@ create_insee_regressors_sets <- function(
     colnames(REG6) <- substr(colnames(REG6), 6L, 50L)
 
     REG1_LY <- regs_td[, id_REG1 | id_LY]
+    colnames(REG1_LY)[-1L] <- substr(colnames(REG1_LY)[-1L], 6L, 50L)
 
     REG2_LY <- regs_td[, id_REG2 | id_LY]
     colnames(REG2_LY)[-1L] <- substr(colnames(REG2_LY)[-1L], 6L, 50L)
