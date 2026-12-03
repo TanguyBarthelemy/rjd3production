@@ -483,7 +483,7 @@ select_td_one_series <- function(
 #' }
 #' @export
 #'
-#' @importFrom stats is.ts is.mts
+#' @importFrom stats is.ts
 #'
 #' @importFrom checkmate test_class
 #' @importFrom checkmate test_data_frame
@@ -518,7 +518,10 @@ select_td <- function(
 
     specs_set <- create_specs_set(context = context, ...)
 
-    if (stats::is.ts(series) && !stats::is.mts(series)) {
+    # See the note in `create_ws_from_data()`: `is.mts()` is `FALSE` for a
+    # 1-column `mts`, so test the dimensionality explicitly to avoid
+    # overwriting the column name of a 1-column `mts`.
+    if (stats::is.ts(series) && length(dim(series)) < 2L) {
         attr(series, "dim") <- c(length(series), 1L)
         attr(series, "class") <- c("mts", "ts", "matrix", "array")
         colnames(series) <- "my_series"

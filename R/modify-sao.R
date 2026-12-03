@@ -166,7 +166,11 @@ create_ws_from_data <- function(
     }
     jsap <- rjd3workspace::jws_sap_new(jws, sap_name)
 
-    if (stats::is.ts(x) && !stats::is.mts(x)) {
+    # A univariate `ts` has no (or a 1-length) `dim`; a 1-column `mts` has a
+    # 2-length `dim`. Relying on `is.mts()` here would also match a 1-column
+    # `mts` (for which it returns `FALSE`) and silently drop the user's
+    # column name. Test the dimensionality explicitly.
+    if (stats::is.ts(x) && length(dim(x)) < 2L) {
         attr(x, "dim") <- c(length(x), 1L)
         attr(x, "class") <- c("mts", "ts", "matrix", "array")
         colnames(x) <- name_series

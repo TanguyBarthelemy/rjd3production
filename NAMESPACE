@@ -136,7 +136,6 @@ importFrom(shiny,
 )
 importFrom(stats,
   frequency,
-  is.mts,
   is.ts,
   rnorm,
   runif,
