@@ -7,12 +7,16 @@
 #' [rjd3workspace::jws_open()] or [rjd3workspace::jws_new()].
 #' @param verbose Boolean indicating whether to print additional information.
 #'   Default is `TRUE`.
+#' @param path A character string. Directory in which the temporary data files
+#'   are written. Defaults to [tempdir()]; the directory is created if it does
+#'   not yet exist.
 #'
 #' @details
-#' New metadata are added from temporary files created on the heap. Thus, this
-#' operation is not intended to make the workspace crunchable in a stable way
-#' over time, but rather for a short period of time for testing purposes, in
-#' particular when we are sent a workspace without the raw data.
+#' New metadata are added from temporary CSV files written under a random
+#' sub-directory of `path` (under `tempdir()` by default). Thus, this operation
+#' is not intended to make the workspace crunchable in a stable way over time,
+#' but rather for a short period of time for testing purposes, in particular
+#' when we are sent a workspace without the raw data.
 #'
 #' @returns A java workspace (as jws) but with new ts metadata
 #'
@@ -46,11 +50,16 @@
 #' )
 #' jws <- make_ws_crunchable(jws)
 #'
-make_ws_crunchable <- function(jws, verbose = TRUE) {
+make_ws_crunchable <- function(jws, verbose = TRUE, path = tempdir()) {
     checkmate::assert_flag(verbose)
+    checkmate::assert_character(path, len = 1L, min.chars = 1L)
+
+    if (!dir.exists(path)) {
+        dir.create(path, recursive = TRUE)
+    }
 
     data_dir <- file.path(
-        tempdir(),
+        path,
         paste0("ws-data-dir-", sample.int(10000L, 1L))
     )
     dir.create(data_dir)

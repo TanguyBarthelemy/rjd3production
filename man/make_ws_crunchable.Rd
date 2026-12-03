@@ -4,7 +4,7 @@
 \alias{make_ws_crunchable}
 \title{Make a workspace crunchable}
 \usage{
-make_ws_crunchable(jws, verbose = TRUE)
+make_ws_crunchable(jws, verbose = TRUE, path = tempdir())
 }
 \arguments{
 \item{jws}{A Java Workspace object, as returned by
@@ -12,6 +12,10 @@ make_ws_crunchable(jws, verbose = TRUE)
 
 \item{verbose}{Boolean indicating whether to print additional information.
 Default is \code{TRUE}.}
+
+\item{path}{A character string. Directory in which the temporary data files
+are written. Defaults to \code{\link[=tempdir]{tempdir()}}; the directory is
+created if it does not yet exist.}
 }
 \value{
 A java workspace (as jws) but with new ts metadata
@@ -20,7 +24,8 @@ A java workspace (as jws) but with new ts metadata
 Complete and replace the ts metadata of a WS to make it crunchable
 }
 \details{
-New metadata are added from temporary files created on the heap. Thus, this
+New metadata are added from temporary CSV files written under a random
+sub-directory of \code{path} (under \code{tempdir()} by default). Thus, this
 operation is not intended to make the workspace crunchable in a stable way
 over time, but rather for a short period of time for testing purposes, in
 particular when we are sent a workspace without the raw data.
