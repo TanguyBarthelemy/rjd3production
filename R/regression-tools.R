@@ -89,7 +89,10 @@
 #' \donttest{
 #' my_data <- ABS[, 1:3]
 #' jws <- create_ws_from_data(my_data)
-#' set_context(jws, create_insee_context(start = c(2015L, 1L)))
+#' # Build the context from the data so that the INSEE regressors span the
+#' # actual series (1982-04 to 2017-08 here), rather than starting from an
+#' # arbitrary date that would not match the data.
+#' set_context(jws, create_insee_context(s = my_data[, 1L]))
 #'
 #' ## Outliers
 #'
