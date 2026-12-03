@@ -11,38 +11,40 @@
 create_french_calendar()
 
 create_insee_regressors(
-  start = c(1990L, 1L),
-  frequency = 12L,
-  length = 492L,
+  start = NULL,
+  frequency = NULL,
+  length = NULL,
   s = NULL,
   cal = NULL
 )
 
 create_insee_regressors_sets(
-  start = c(1990L, 1L),
-  frequency = 12L,
-  length = 492L,
+  start = NULL,
+  frequency = NULL,
+  length = NULL,
   s = NULL,
   cal = NULL
 )
 
-create_insee_context(
-  start = c(1990L, 1L),
-  frequency = 12L,
-  length = 492L,
-  s = NULL
-)
+create_insee_context(start = NULL, frequency = NULL, length = NULL, s = NULL)
 }
 \arguments{
 \item{start}{[\link[base]{integer} vector] Start period in the format
-\code{c(year, month)} (default \code{c(1990, 1)}).}
+\code{c(year, period)}. Derived from \code{s} when it is provided and \code{start} is not
+set explicitly; otherwise defaults to \code{c(1990, 1)}.}
 
-\item{frequency}{\link{integer} Series frequency (default \code{12L}).}
+\item{frequency}{\link{integer} Series frequency. Derived from \code{s} when it is
+provided and \code{frequency} is not set explicitly; otherwise defaults to
+\code{12L} (monthly).}
 
-\item{length}{\link{integer} Series length (default \code{492L}).}
+\item{length}{\link{integer} Series length (number of observations). Derived
+from \code{s} when it is provided and \code{length} is not set explicitly; otherwise
+defaults to \code{492L}.}
 
-\item{s}{[\link[base]{numeric} or NULL] Optional argument for adjustment
-(passed to \code{rjd3toolkit}).}
+\item{s}{[\link[stats]{ts} or NULL] Optional time series. When provided,
+\code{start}, \code{frequency} and \code{length} are derived from it (unless set
+explicitly) so that the regressors span the series. Also passed to
+\code{rjd3toolkit}.}
 
 \item{cal}{a calendar of class \code{JD3_CALENDAR}.}
 }

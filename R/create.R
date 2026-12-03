@@ -14,11 +14,18 @@
 #'   that can be used directly with `rjd3toolkit`.
 #'
 #' @param start [\link[base]{integer} vector] Start period in the format
-#' `c(year, month)` (default `c(1990, 1)`).
-#' @param frequency [integer] Series frequency (default `12L`).
-#' @param length [integer] Series length (default `492L`).
-#' @param s [\link[base]{numeric} or NULL] Optional argument for adjustment
-#' (passed to `rjd3toolkit`).
+#' `c(year, period)`. Derived from `s` when it is provided and `start` is not
+#' set explicitly; otherwise defaults to `c(1990, 1)`.
+#' @param frequency [integer] Series frequency. Derived from `s` when it is
+#' provided and `frequency` is not set explicitly; otherwise defaults to
+#' `12L` (monthly).
+#' @param length [integer] Series length (number of observations). Derived
+#' from `s` when it is provided and `length` is not set explicitly; otherwise
+#' defaults to `492L`.
+#' @param s [\link[stats]{ts} or NULL] Optional time series. When provided,
+#' `start`, `frequency` and `length` are derived from it (unless set
+#' explicitly) so that the regressors span the series. Also passed to
+#' `rjd3toolkit`.
 #' @param cal a calendar of class `JD3_CALENDAR`.
 #'
 #' @returns
@@ -100,6 +107,47 @@ create_french_calendar <- function() {
     return(cal_FR)
 }
 
+# Fallback span used only when neither a series (`s`) nor an explicit
+# `start`/`frequency`/`length` is provided. These are arbitrary historical
+# defaults; prefer passing `s` so that the regressors span the actual series.
+.default_insee_start <- c(1990L, 1L)
+.default_insee_frequency <- 12L
+.default_insee_length <- 492L
+
+# Resolve the (start, frequency, length) span from a series when possible.
+# Values are taken, in order of priority, from the explicit arguments, then
+# derived from `s`, and finally fall back to the package defaults.
+#' @importFrom stats is.ts
+#' @importFrom stats frequency
+#' @importFrom stats time
+resolve_span <- function(s, start, frequency, length) {
+    if (!is.null(s) && stats::is.ts(s)) {
+        if (is.null(frequency)) {
+            frequency <- stats::frequency(s)
+        }
+        if (is.null(length)) {
+            # `dim` is `NULL` for a univariate `ts`, 2-length for an `mts`.
+            length <- if (length(dim(s)) >= 2L) dim(s)[1L] else length(s)
+        }
+        if (is.null(start)) {
+            t0 <- as.numeric(stats::time(s)[1L])
+            year <- as.integer(floor(t0))
+            period <- as.integer(round((t0 - floor(t0)) * frequency)) + 1L
+            start <- c(year, period)
+        }
+    }
+    if (is.null(frequency)) {
+        frequency <- .default_insee_frequency
+    }
+    if (is.null(length)) {
+        length <- .default_insee_length
+    }
+    if (is.null(start)) {
+        start <- .default_insee_start
+    }
+    return(list(start = start, frequency = frequency, length = length))
+}
+
 #' @importFrom rjd3toolkit calendar_td lp_variable
 #' @importFrom checkmate assert_integerish
 #' @importFrom checkmate assert_number
@@ -107,12 +155,16 @@ create_french_calendar <- function() {
 #' @rdname insee_modelling
 #' @export
 create_insee_regressors <- function(
-    start = c(1990L, 1L),
-    frequency = 12L,
-    length = 492L,
+    start = NULL,
+    frequency = NULL,
+    length = NULL,
     s = NULL,
     cal = NULL
 ) {
+    span <- resolve_span(s, start, frequency, length)
+    start <- span$start
+    frequency <- span$frequency
+    length <- span$length
     checkmate::assert_integerish(start, min.len = 1L, max.len = 2L)
     checkmate::assert_number(frequency, lower = 0L)
     checkmate::assert_count(length, positive = TRUE)
@@ -121,6 +173,8 @@ create_insee_regressors <- function(
         cal <- create_french_calendar()
     }
 
+    # INSEE trading-day regressor groups. Note that REG4 is intentionally not
+    # part of the standard set (only REG1, REG2, REG3, REG5 and REG6 are used).
     groups <- list(
         REG1 = c(1L, 1L, 1L, 1L, 1L, 0L, 0L),
         REG2 = c(1L, 1L, 1L, 1L, 1L, 2L, 0L),
@@ -184,16 +238,14 @@ create_insee_regressors <- function(
 #' @rdname insee_modelling
 #' @export
 create_insee_regressors_sets <- function(
-    start = c(1990L, 1L),
-    frequency = 12L,
-    length = 492L,
+    start = NULL,
+    frequency = NULL,
+    length = NULL,
     s = NULL,
     cal = NULL
 ) {
-    checkmate::assert_integerish(start, min.len = 1L, max.len = 2L)
-    checkmate::assert_number(frequency, lower = 0L)
-    checkmate::assert_count(length, positive = TRUE)
-
+    # The span is resolved from `s` (or the documented fallbacks) inside
+    # `create_insee_regressors()`.
     regs_td <- create_insee_regressors(
         frequency = frequency,
         start = start,
@@ -267,15 +319,13 @@ create_insee_regressors_sets <- function(
 #' @rdname insee_modelling
 #' @export
 create_insee_context <- function(
-    start = c(1990L, 1L),
-    frequency = 12L,
-    length = 492L,
+    start = NULL,
+    frequency = NULL,
+    length = NULL,
     s = NULL
 ) {
-    checkmate::assert_integerish(start, min.len = 1L, max.len = 2L)
-    checkmate::assert_number(frequency, lower = 0L)
-    checkmate::assert_count(length, positive = TRUE)
-
+    # The span is resolved from `s` (or the documented fallbacks) inside
+    # `create_insee_regressors()`.
     cal_fr <- create_french_calendar()
     variables_fr <- create_insee_regressors_sets(
         start = start,
