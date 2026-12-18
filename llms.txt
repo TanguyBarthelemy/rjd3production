@@ -1,12 +1,5 @@
 # {rjd3production}
 
-[![R-CMD-check](https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml)
-[![lint](https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml)
-[![GH Pages
-built](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml/badge.svg)](https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml)
-[![Codecov test
-coverage](https://codecov.io/gh/InseeFr/rjd3production/graph/badge.svg)](https://app.codecov.io/gh/InseeFr/rjd3production)
-
 ## [🇫🇷 README en français](#pr%C3%A9sentation) \| [🇬🇧 README in english](#overview)
 
 ### Présentation

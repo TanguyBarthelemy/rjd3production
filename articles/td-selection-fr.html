@@ -12,6 +12,7 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="td-selection-fr_files/libs/quarto-html/popper.min.js"></script><script src="td-selection-fr_files/libs/quarto-html/tippy.umd.min.js"></script><link href="td-selection-fr_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="td-selection-fr_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Sélection des régresseurs de calendrier">
+<meta property="og:image" content="https://inseefr.github.io/rjd3production/logo.png">
 <script type="module"> import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
 document.addEventListener("DOMContentLoaded", function () {
 document.querySelectorAll("pre.mermaid").forEach(pre => { if (pre.querySelector("code")) { const code = pre.querySelector("code"); pre.innerHTML = code.innerHTML; } });
@@ -67,8 +68,7 @@ mermaid.initialize({ startOnLoad: true }); }); </script>
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Sélection des régresseurs de calendrier</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Sélection des régresseurs de calendrier</h1>
 
 
 
@@ -153,9 +153,9 @@ mermaid.initialize({ startOnLoad: true }); }); </script>
 <div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">path_td</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>pattern <span class="op">=</span> <span class="st">"td-table"</span>, fileext <span class="op">=</span> <span class="st">".yaml"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/regression_tools.html">export_td</a></span><span class="op">(</span><span class="va">td_table</span>, <span class="va">path_td</span><span class="op">)</span></span>
-<span><span class="co">#&gt; The td table will be written at /tmp/Rtmpynyacy/td-table227d573751b5.yaml</span></span>
+<span><span class="co">#&gt; The td table will be written at /tmp/RtmpxM6AwN/td-table25c53383c103.yaml</span></span>
 <span><span class="va">td_table2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/regression_tools.html">import_td</a></span><span class="op">(</span>path <span class="op">=</span> <span class="va">path_td</span><span class="op">)</span></span>
-<span><span class="co">#&gt; The td table will be read at  /tmp/Rtmpynyacy/td-table227d573751b5.yaml</span></span>
+<span><span class="co">#&gt; The td table will be read at  /tmp/RtmpxM6AwN/td-table25c53383c103.yaml</span></span>
 <span><span class="fu">waldo</span><span class="fu">::</span><span class="fu"><a href="https://waldo.r-lib.org/reference/compare.html" class="external-link">compare</a></span><span class="op">(</span><span class="va">td_table</span>, <span class="va">td_table2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; ✔ No differences</span></span></code></pre></div>
 </div>

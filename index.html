@@ -12,6 +12,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Automate production of Seasonally Adjusted data with JDemetra+ and R">
 <meta name="description" content="A comprehensive tool for setting up production processes of seasonally adjusted data, using JDemetra+ (version 3) and rjdverse packages. This includes setting up a new working environment, creating and selecting calendar regressors, customizing specifications (including calendar regressors and outliers) at a workspace level, making a workspace readable by the cruncher and the Graphical user Interface, removing non significant outliers, and comparing workspaces.">
 <meta property="og:description" content="A comprehensive tool for setting up production processes of seasonally adjusted data, using JDemetra+ (version 3) and rjdverse packages. This includes setting up a new working environment, creating and selecting calendar regressors, customizing specifications (including calendar regressors and outliers) at a workspace level, making a workspace readable by the cruncher and the Graphical user Interface, removing non significant outliers, and comparing workspaces.">
+<meta property="og:image" content="https://inseefr.github.io/rjd3production/logo.png">
 <script type="module"> import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
 document.addEventListener("DOMContentLoaded", function () {
 document.querySelectorAll("pre.mermaid").forEach(pre => { if (pre.querySelector("code")) { const code = pre.querySelector("code"); pre.innerHTML = code.innerHTML; } });
@@ -67,11 +68,15 @@ mermaid.initialize({ startOnLoad: true }); }); </script>
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="rjd3production">{rjd3production}<a class="anchor" aria-label="anchor" href="#rjd3production"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="rjd3production-">{rjd3production} 
+<a class="anchor" aria-label="anchor" href="#rjd3production-"></a>
+</h1>
+</div>
 <!-- badges: start -->
 
-<p><a href="https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml" class="external-link"><img src="https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml" class="external-link"><img src="https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml/badge.svg" alt="lint"></a> <a href="https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml" class="external-link"><img src="https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml/badge.svg" alt="GH Pages built"></a> <a href="https://app.codecov.io/gh/InseeFr/rjd3production" class="external-link"><img src="https://codecov.io/gh/InseeFr/rjd3production/graph/badge.svg" alt="Codecov test coverage"></a> <!-- badges: end --></p>
+
+<!-- badges: end -->
 <div class="section level2" data-align="center">
 <h2 id="fr-readme-en-français--uk-readme-in-english">
 <a href="#pr%C3%A9sentation">🇫🇷 README en français</a> | <a href="#overview">🇬🇧 README in english</a>
@@ -297,6 +302,10 @@ flowchart LR
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://CRAN.R-project.org/package=rjd3production" class="external-link"><img src="https://www.r-pkg.org/badges/version/rjd3production" alt="CRAN status"></a></li>
+<li><a href="https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml" class="external-link"><img src="https://github.com/InseeFr/rjd3production/actions/workflows/R-CMD-check.yml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml" class="external-link"><img src="https://github.com/InseeFr/rjd3production/actions/workflows/lint.yml/badge.svg" alt="lint"></a></li>
+<li><a href="https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml" class="external-link"><img src="https://github.com/InseeFr/rjd3production/actions/workflows/pkgdown.yml/badge.svg" alt="GH Pages built"></a></li>
+<li><a href="https://app.codecov.io/gh/InseeFr/rjd3production" class="external-link"><img src="https://codecov.io/gh/InseeFr/rjd3production/graph/badge.svg" alt="Codecov test coverage"></a></li>
 </ul>
 </div>
 
