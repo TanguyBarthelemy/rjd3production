@@ -54,18 +54,18 @@ path_rsa3 <- tempfile(pattern = "ws-rsa3", fileext = ".xml")
 path_rsa5 <- tempfile(pattern = "ws-rsa5", fileext = ".xml")
 
 save_workspace(jws_rsa3, file = path_rsa3)
-#> The workspace will be written to /tmp/Rtmp08FdML/ws-rsa321fd6af64d01.xml.
+#> The workspace will be written to /tmp/RtmpW6CdxB/ws-rsa31e2d3b71643f.xml.
 save_workspace(jws_rsa5, file = path_rsa5)
-#> The workspace will be written to /tmp/Rtmp08FdML/ws-rsa521fd4eb03350.xml.
+#> The workspace will be written to /tmp/RtmpW6CdxB/ws-rsa51e2dcdf96e6.xml.
 
 df <- compare(path_rsa3, path_rsa5, series_names = "X0.2.09.10.M")
 head(df)
 #>                    ws          SAI series       date value
-#> 1 ws-rsa321fd6af64d01 X0.2.09.10.M     a1 1982-04-01 460.1
-#> 2 ws-rsa321fd6af64d01 X0.2.09.10.M     a1 1982-05-01 502.6
-#> 3 ws-rsa321fd6af64d01 X0.2.09.10.M     a1 1982-06-01 443.8
-#> 4 ws-rsa321fd6af64d01 X0.2.09.10.M     a1 1982-07-01 459.1
-#> 5 ws-rsa321fd6af64d01 X0.2.09.10.M     a1 1982-08-01 438.4
-#> 6 ws-rsa321fd6af64d01 X0.2.09.10.M     a1 1982-09-01 465.1
+#> 1 ws-rsa31e2d3b71643f X0.2.09.10.M     a1 1982-04-01 460.1
+#> 2 ws-rsa31e2d3b71643f X0.2.09.10.M     a1 1982-05-01 502.6
+#> 3 ws-rsa31e2d3b71643f X0.2.09.10.M     a1 1982-06-01 443.8
+#> 4 ws-rsa31e2d3b71643f X0.2.09.10.M     a1 1982-07-01 459.1
+#> 5 ws-rsa31e2d3b71643f X0.2.09.10.M     a1 1982-08-01 438.4
+#> 6 ws-rsa31e2d3b71643f X0.2.09.10.M     a1 1982-09-01 465.1
 # }
 ```

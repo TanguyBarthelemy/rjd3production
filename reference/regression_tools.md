@@ -155,11 +155,11 @@ outs <- retrieve_outliers(jws, spec_type = "Result")
 # Export outliers
 path_outs <- tempfile(pattern = "outliers-table", fileext = ".yaml")
 export_outliers(outs, path_outs)
-#> The outliers table will be written at  /tmp/Rtmp08FdML/outliers-table21fde3a579f.yaml 
+#> The outliers table will be written at  /tmp/RtmpW6CdxB/outliers-table1e2d2354f399.yaml 
 
 # Import outliers from a file
 outs2 <- import_outliers(path_outs)
-#> The outliers table will be read at  /tmp/Rtmp08FdML/outliers-table21fde3a579f.yaml 
+#> The outliers table will be read at  /tmp/RtmpW6CdxB/outliers-table1e2d2354f399.yaml 
 
 # Assign the outliers to a WS
 assign_outliers(jws = jws, outliers = outs2, spec_type = "Reference")
@@ -179,11 +179,11 @@ td <- retrieve_td(jws, spec_type = "Estimation")
 # Export td variables
 path_td <- tempfile(pattern = "td-table", fileext = ".yaml")
 export_td(td, path_td)
-#> The td table will be written at /tmp/Rtmp08FdML/td-table21fd159c7834.yaml 
+#> The td table will be written at /tmp/RtmpW6CdxB/td-table1e2d4a97a1e3.yaml 
 
 # Import td variable from a file
 td2 <- import_td(path_td)
-#> The td table will be read at  /tmp/Rtmp08FdML/td-table21fd159c7834.yaml 
+#> The td table will be read at  /tmp/RtmpW6CdxB/td-table1e2d4a97a1e3.yaml 
 
 # Select td
 td3 <- select_td(my_data)
